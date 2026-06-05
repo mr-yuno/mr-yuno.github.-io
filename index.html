@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Bestie Surprise! 🚀</title>
+    <!-- Confetti அனிமேஷனுக்கான லைப்ரரி -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 32px;
+            color: #fff;
+            text-shadow: 0 0 10px #ff4757, 0 0 20px #ff4757;
+            margin-bottom: 20px;
+        }
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+        .gift-box:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        .secret-content {
+            display: none;
+            margin-top: 30px;
+        }
+        .message {
+            font-size: 20px;
+            line-height: 1.6;
+            border-right: 2px solid white;
+            white-space: pre-wrap;
+            display: inline-block;
+            animation: blink 0.75s step-end infinite;
+        }
+        .music-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>ஹேய் பார்ட்னர்-இன்-க்ரைம்! 😎🔥</h1>
+        <p>உனக்காக ஒரு தரமான சர்ப்ரைஸ் உள்ள இருக்கு. கீழே இருக்கிற கிஃப்ட்டை ஓபன் பண்ணு!</p>
+        
+        <!-- கிஃப்ட் பாக்ஸ் அனிமேஷன் -->
+        <div class="gift-box" id="gift" onclick="openSurprise()">🎁</div>
+
+        <div class="secret-content" id="secretArea">
+            <h2>🎉 சர்ப்ரைஸ்ஸ்ஸ்ஸ்!!! 🎉</h2>
+            <p class="message" id="typewriter"></p>
+            <br>
+            <!-- நீங்கள் விரும்பினால் பேக்ரவுண்ட் மியூசிக் லிங்க் மாத்திக்கொள்ளலாம் -->
+            <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+            <button class="music-btn" onclick="toggleMusic()">🎵 Play/Pause Music</button>
+        </div>
+    </div>
+
+    <script>
+        const text = "டேய் பெஸ்டி! 🫶❤️\nஉன்ன மாதிரி ஒரு லூசு என் கூட இருக்குறதுக்கு நான் ரொம்ப குடுத்து வச்சிருக்கணும்! நம்ம போடுற பிளான், பண்ற லூட்டி எல்லாமே எப்போவுமே அல்டிமேட் தான். எப்பவும் இதே பாண்டிங் கூட கெத்தா இருக்கணும் மாப்ள! உனக்கு என் நெஞ்சார்ந்த வாழ்த்துக்கள்! 💥";
+        let index = 0;
+
+        function openSurprise() {
+            // கிஃப்ட் பாக்ஸை மறைத்து சர்ப்ரைஸை காட்டுதல்
+            document.getElementById('gift').style.display = 'none';
+            document.getElementById('secretArea').style.display = 'block';
+            
+            // மியூசிக் ப்ளே செய்தல்
+            document.getElementById('bgMusic').play();
+
+            // பட்டாசு (Confetti) வெடிக்கும் அனிமேஷன்
+            var duration = 5 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 }
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 }
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // டைப்ரைட்டர் எஃபெக்ட் தொடக்கம்
+            typeEffect();
+        }
+
+        function typeEffect() {
+            if (index < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeEffect, 50);
+            }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) music.play();
+            else music.pause();
+        }
+    </script>
+
+</body>
+</html>
